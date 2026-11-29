@@ -8956,7 +8956,7 @@ document.addEventListener("submit",async e=>{
     busy(f,false);
     if(error){$("signupErr").textContent=frenchError(error);return}
     if(data.session){toast(`Bienvenue ${name} !`);location.hash=state.returnTo||"#/";setTimeout(showWelcome,400)}
-    else{const okEl=$("signupOk");okEl.hidden=false;okEl.innerHTML=`Compte créé ! Ouvre l’e-mail envoyé à <b>${esc(email)}</b> pour confirmer ton adresse, puis connecte-toi.`}
+    else{const okEl=$("signupOk");okEl.hidden=false;okEl.innerHTML=`Compte créé ! Ouvre l’e-mail envoyé à <b>${esc(email)}</b> pour confirmer ton adresse, puis connecte-toi.<br><b>Tu ne le vois pas ?</b> Regarde dans tes <b>courriers indésirables (Spam)</b> et dans l’onglet Promotions, puis clique sur « Non spam » pour recevoir les suivants.`}
   }
   if(f.id==="loginForm"){e.preventDefault();
     const email=$("lEmail").value.trim(),pwd=$("lPwd").value;
