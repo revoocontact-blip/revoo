@@ -6851,7 +6851,7 @@ function subscriptionPanel(){
     <p class="small">${m.cancel_at_period_end?`Résilié : tes avantages restent actifs jusqu’au <b>${end}</b>, puis l’abonnement s’arrête. Aucun autre prélèvement.`:`Renouvellement automatique le <b>${end}</b>.`}</p>
     <p class="small">Mises en avant restantes ce mois-ci : <b>${left} / ${p.boosts}</b>${left?` · à utiliser depuis « Mes annonces »`:""}</p>
     ${m.plan==="ultra"?`<fieldset class="accent-pick"><legend class="small"><b>Couleur de ta boutique</b></legend>${Object.entries(ACCENTS).map(([k,c])=>`<label title="${k}"><input type="radio" name="accent" value="${k}" ${state.user.accent===k?"checked":""}><span style="background:${c}"></span><span class="sr-only">${k}</span></label>`).join("")}<label title="aucune"><input type="radio" name="accent" value="" ${!state.user.accent?"checked":""}><span class="accent-none">×</span><span class="sr-only">Aucune</span></label></fieldset>`:""}
-    <div class="buy-actions">${m.demo===false?`<button type="button" class="btn btn-primary" data-sub="manage">Gérer mon abonnement</button><span class="small muted" style="align-self:center">Changer de formule, résilier, moyen de paiement, factures</span>`:`<a class="btn btn-outline" href="#/abonnements">Changer de formule</a>${m.cancel_at_period_end?`<button type="button" class="btn btn-primary" data-sub="resume">Reprendre mon abonnement</button>`:`<button type="button" class="btn btn-outline" data-sub="cancel-start">Résilier</button>`}`}</div>
+    <div class="buy-actions">${m.demo===false?`<a class="btn btn-primary" href="${esc(portalUrl())}">Gérer mon abonnement</a><span class="small muted" style="align-self:center">Changer de formule, résilier, moyen de paiement, factures</span>`:`<a class="btn btn-outline" href="#/abonnements">Changer de formule</a>${m.cancel_at_period_end?`<button type="button" class="btn btn-primary" data-sub="resume">Reprendre mon abonnement</button>`:`<button type="button" class="btn btn-outline" data-sub="cancel-start">Résilier</button>`}`}</div>
     <div id="subCancelBox"></div></div>`;
 }
 function subscriptionsPage(){
@@ -6867,7 +6867,7 @@ function subscriptionsPage(){
       ${k==="max"?`<span class="plan-ribbon">Le plus choisi</span>`:""}
       <div class="plan-top"><h2 id="plan-${k}"><span class="plan-badge plan-${k}">${p.short}</span> ${p.name}</h2><p class="plan-pitch">${p.pitch}</p>
       <p class="plan-price"><b>${p.price}</b><span>par mois, TTC</span></p>
-      ${!state.user?`<a class="btn btn-primary btn-block" href="#/compte">Se connecter pour choisir</a>`:cur===k?`<button type="button" class="btn btn-outline btn-block" disabled>Ta formule actuelle</button>`:`<button type="button" class="btn ${k==="max"?"btn-primary":"btn-outline"} btn-block" data-subscribe="${k}">${cur?"Passer à "+p.short:"Choisir "+p.short}</button>`}</div>
+      ${!state.user?`<a class="btn btn-primary btn-block" href="#/compte">Se connecter pour choisir</a>`:stripeOn()&&cur!==k?(paidSub()?`<a class="btn ${k==="max"?"btn-primary":"btn-outline"} btn-block" href="${esc(portalUrl())}">Passer à ${PLANS[k].short}</a>`:`<a class="btn ${k==="max"?"btn-primary":"btn-outline"} btn-block" href="${esc(checkoutUrl(k))}">Choisir ${PLANS[k].short}</a>`):cur===k?`<button type="button" class="btn btn-outline btn-block" disabled>Ta formule actuelle</button>`:`<button type="button" class="btn ${k==="max"?"btn-primary":"btn-outline"} btn-block" data-subscribe="${k}">${cur?"Passer à "+p.short:"Choisir "+p.short}</button>`}</div>
       <p class="plan-sub">Inclus</p><ul class="plan-perks">${perkList(k)}</ul>
       <p class="plan-sub">Bientôt</p><ul class="plan-perks plan-soon">${PLAN_SOON[k].map(x=>`<li>${ICON_SOON}<span>${x}</span></li>`).join("")}</ul>
     </article>`}).join("")}</div>
@@ -6885,15 +6885,20 @@ function subscriptionsPage(){
   </div>`;
 }
 /* Stripe : actif en réel quand CONFIG.stripe.live, ou pour un testeur qui a ouvert le site avec ?stripe=test */
-(function(){try{const q=new URLSearchParams(location.search).get("stripe");if(q==="test")localStorage.setItem("orleoo.stripeTest","1");if(q==="off")localStorage.removeItem("orleoo.stripeTest")}catch(e){}})();
+function stripeFlag(){try{const h=location.hash.includes("?")?location.hash.slice(location.hash.indexOf("?")+1):"";
+  const q=new URLSearchParams(location.search).get("stripe")||new URLSearchParams(h).get("stripe");
+  if(q==="test")localStorage.setItem("orleoo.stripeTest","1");if(q==="off")localStorage.removeItem("orleoo.stripeTest");
+  if(h&&/(^|&)stripe=/.test(h))history.replaceState(null,"",location.pathname+location.search+location.hash.slice(0,location.hash.indexOf("?")))}catch(e){}}
+stripeFlag();addEventListener("hashchange",stripeFlag);
 const stripeTest=()=>{try{return localStorage.getItem("orleoo.stripeTest")==="1"}catch(e){return false}};
 const stripeOn=()=>!!CONFIG.stripe&&(CONFIG.stripe.live||stripeTest());
 const stripeSet=()=>CONFIG.stripe.live?CONFIG.stripe.prod:CONFIG.stripe.test;
 const paidSub=()=>!!(subs.mine&&subs.mine.demo===false);
 function stripePortal(){const u=stripeSet().portal;if(!u){toast("L’espace de gestion n’est pas encore disponible.");return}
   const e=state.user&&state.user.email;location.href=u+(e?"?prefilled_email="+encodeURIComponent(e):"")}
-function stripeCheckout(plan){const base=stripeSet().links[plan];if(!base||!state.user){toast("Le paiement n’est pas encore disponible.");return}
-  location.href=base+"?client_reference_id="+encodeURIComponent(state.user.id)+(state.user.email?"&prefilled_email="+encodeURIComponent(state.user.email):"")}
+const checkoutUrl=plan=>{const base=stripeSet().links[plan];return base&&state.user?base+"?client_reference_id="+encodeURIComponent(state.user.id)+(state.user.email?"&prefilled_email="+encodeURIComponent(state.user.email):""):""};
+const portalUrl=()=>{const u=stripeSet().portal,e=state.user&&state.user.email;return u?u+(e?"?prefilled_email="+encodeURIComponent(e):""):""};
+function stripeCheckout(plan){const u=checkoutUrl(plan);if(!u){toast("Le paiement n’est pas encore disponible.");return}location.assign(u)}
 // Retour de la page de paiement : l'abonnement arrive par Stripe en quelques secondes
 (function(){let q;try{q=new URLSearchParams(location.search).get("abo")}catch(e){}if(q!=="ok")return;
   history.replaceState(null,"",location.pathname+location.hash);
@@ -8856,7 +8861,7 @@ function updateCounts(){
 // Pages d'information qu'un compte modération peut consulter (règles, aide, mentions)
 const MOD_INFO_PAGES=["aide","charte","securite","fonctionnement","echanger","main-propre","pret","a-propos","conditions","confidentialite","mentions-legales"];
 function renderView(){
-  const [name="",arg]=location.hash.replace(/^#\/?/,"").split("/").map(decodeURIComponent);
+  const [name="",arg]=location.hash.replace(/^#\/?/,"").split("?")[0].split("/").map(decodeURIComponent);
   if(name!=="compte"&&name!=="desinscription")state.returnTo=location.hash||"#/";   // page où revenir après connexion
   if(typeof site!=="undefined")renderMaintenance();
   document.querySelectorAll(".view").forEach(v=>v.hidden=true);
