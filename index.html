@@ -18,13 +18,13 @@
 <meta property="og:site_name" content="Orleoo">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://revoocontact-blip.github.io/revoo/">
-<meta property="og:image" content="https://revoocontact-blip.github.io/revoo/logos/orleoo-partage.jpg?v=3">
+<meta property="og:image" content="https://revoocontact-blip.github.io/revoo/logos/orleoo-partage.jpg?v=4">
 <meta property="og:image:alt" content="Orleoo — Achète. Échange. Revis.">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Orleoo — Tes vêtements ont de l’avenir">
 <meta name="twitter:description" content="Vêtements et livres de seconde main entre particuliers, avec paiement protégé.">
-<meta name="twitter:image" content="https://revoocontact-blip.github.io/revoo/logos/orleoo-partage.jpg?v=3">
+<meta name="twitter:image" content="https://revoocontact-blip.github.io/revoo/logos/orleoo-partage.jpg?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Orleoo","url":"https://revoocontact-blip.github.io/revoo/","logo":"https://revoocontact-blip.github.io/revoo/logos/orleoo-icone-512.png","slogan":"Tes vêtements ont de l’avenir"},{"@type":"WebSite","name":"Orleoo","url":"https://revoocontact-blip.github.io/revoo/","inLanguage":"fr-FR","description":"Orleoo, la friperie en ligne française : vêtements et livres de seconde main entre particuliers. Achète, vends ou échange, avec un paiement protégé."}]}</script>
 <link rel="canonical" href="https://revoocontact-blip.github.io/revoo/">
 <link rel="manifest" href="manifest.webmanifest?v=4">
@@ -4786,7 +4786,7 @@ html[data-design] body #main .size-group:not([open]){padding-block:4px}
       </div>
       <nav aria-label="Orleoo"><h2>Orleoo</h2><ul><li><a href="#/a-propos">À propos d’Orleoo</a></li><li><a href="#/fonctionnement">Fonctionnement</a></li></ul></nav>
       <nav aria-label="Acheter et vendre"><h2>Acheter &amp; vendre</h2><ul><li><a href="#/acheter">Acheter</a></li><li><a href="#/vendre-info">Vendre</a></li><li><a href="#/echanger">Échanger</a></li><li><a href="#/main-propre">Main propre</a></li><li><a href="#/pret">Prêt entre membres</a></li><li><a href="#/securite">Conseils de sécurité</a></li><li><a href="#/abonnements">Abonnements</a></li><li><a href="#/catalogue" data-new="1">Tous les vêtements</a></li></ul></nav>
-      <nav aria-label="Aide"><h2>Aide</h2><ul><li><a href="#/aide">Aide et contact</a></li><li><a href="#/compte">Mon compte</a></li><li><a href="#/favoris">Mes favoris</a></li><li><a href="#/messages">Messages</a></li></ul></nav>
+      <nav aria-label="Aide"><h2>Aide</h2><ul><li><a href="#/aide">Aide et contact</a></li><li><a href="#/application">Installer l’appli</a></li><li><a href="#/compte">Mon compte</a></li><li><a href="#/favoris">Mes favoris</a></li><li><a href="#/messages">Messages</a></li></ul></nav>
       <nav aria-label="Informations légales"><h2>Légal</h2><ul><li><a href="#/conditions">Conditions</a></li><li><a href="#/confidentialite">Confidentialité</a></li><li><a href="#/mentions-legales">Informations légales</a></li></ul></nav>
     </div>
     <div class="foot-bottom"><span>© 2026 Orleoo · Tes vêtements ont de l’avenir</span><span>Fait en France</span></div>
@@ -7848,7 +7848,7 @@ function renderAccount(tab){
         <p class="muted small">${[state.user.firstName&&esc(state.user.firstName+" "+state.user.lastName).trim()+" (privé)",since&&"Membre depuis "+since].filter(Boolean).join(" · ")}</p>
         ${rt?ratingHtml(state.user.id,true):""}</div>
       <div class="acc-stats">
-        <a href="#/compte/portemonnaie" class="acc-stat" data-acc="${payOn()?"portemonnaie":"profil"}"><b>${eur(walletTotals().ready)}</b><span>Solde</span></a>
+        ${!CONFIG.vitrine&&payOn()?`<a href="#/compte/portemonnaie" class="acc-stat" data-acc="portemonnaie"><b>${eur(walletTotals().ready)}</b><span>Solde</span></a>`:""}
         <a href="#/compte/annonces" class="acc-stat"><b>${myListings}</b><span>Annonces</span></a>
         <a href="#/favoris" class="acc-stat"><b>${state.favorites.filter(id=>findProduct(id)).length}</b><span>Favoris</span></a>
       </div>
