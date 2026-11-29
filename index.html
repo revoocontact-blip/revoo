@@ -4383,6 +4383,22 @@ html[data-design] body .ap-list.conv-list{border:0!important;background:none!imp
 }
 @media (min-width:1500px){.ap-body .ap-list{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))!important}}
 .x-hero:not(:has(.x-facts)){grid-template-columns:minmax(0,1fr)!important}
+
+/* ===== EN-TÊTE ORDI : « Filtres » dans la barre de recherche, plus de 2e ligne ===== */
+@media (min-width:681px){
+ html[data-design] body .top .subnav{display:none!important}
+ html[data-design] body .top .search .search-filter{display:inline-flex!important;align-items:center;gap:7px;width:auto!important;height:38px!important;padding:0 14px 0 12px!important;margin-right:6px;border-radius:999px!important;border:1px solid var(--line,#E6DCCF)!important;background:var(--surface,#fff)!important;color:var(--ink,#2E3238)!important;font:inherit;font-size:14px;font-weight:700;flex:none;cursor:pointer;position:relative}
+ html[data-design] body .top .search .search-filter:hover{border-color:#B04E2E!important}
+ html[data-design] body .top .search .search-filter .icon{width:17px!important;height:17px!important;color:#B04E2E!important;stroke:#B04E2E!important}
+ html[data-design] body .top .search .search-filter .sf-nb:not([hidden]){display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#B04E2E;color:#fff;font-size:11px;font-weight:800;position:static}
+ html[data-design="2"][data-theme="dark"] body .top .search .search-filter{background:#31363C!important;border-color:#3B4148!important;color:#ECEFF1!important}
+ html[data-design="2"][data-theme="dark"] body .top .search .search-filter .icon{color:#EBA488!important;stroke:#EBA488!important}
+}
+@media (min-width:681px) and (prefers-color-scheme:dark){
+ html[data-design="2"]:not([data-theme="light"]) body .top .search .search-filter{background:#31363C!important;border-color:#3B4148!important;color:#ECEFF1!important}
+ html[data-design="2"]:not([data-theme="light"]) body .top .search .search-filter .icon{color:#EBA488!important;stroke:#EBA488!important}
+}
+@media (max-width:680px){.search-filter .sf-l{display:none}#searchFilter{order:5}}
 </style>
 </head>
 <body>
@@ -4408,10 +4424,9 @@ html[data-design] body .ap-list.conv-list{border:0!important;background:none!imp
     <span class="mod-pill mod-only" id="modPill" aria-hidden="true">Console de modération</span>
     <form class="search" id="topSearch" role="search">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <div class="search-scope" role="group" aria-label="Univers"><button type="button" data-univers="mode">Mode</button><button type="button" data-univers="livres">Livres</button></div>
+      <button type="button" class="search-filter" id="searchFilter" aria-label="Filtres"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="sf-l">Filtres</span><span class="sf-nb" id="sfNb" hidden></span></button>
       <label for="searchInput" class="sr-only">Rechercher des vêtements</label>
       <input id="searchInput" type="search" placeholder="Un vêtement, un livre, une marque…" autocomplete="off" enterkeyhint="search">
-      <button type="button" class="search-filter" id="searchFilter" aria-label="Filtres"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="sf-nb" id="sfNb" hidden></span></button>
       <button class="btn btn-primary search-go" type="submit" aria-label="Rechercher"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="search-go-label">Rechercher</span></button>
     </form>
     <div class="actions">
@@ -7311,7 +7326,9 @@ function renderMcats(view){
 }
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-mcat]");if(c){const k=c.dataset.mcat;$("searchInput").value="";openCatalogue(k==="new"?{sort:"recent"}:k?{category:k}:{});return}
-  if(e.target.closest("#searchFilter")){if(!location.hash.startsWith("#/catalogue")){openCatalogue({q:$("searchInput").value.trim()});setTimeout(()=>setFiltersOpen(true),350)}else setFiltersOpen(true)}
+  if(e.target.closest("#searchFilter")){
+    const open=()=>{if(innerWidth<=920)setFiltersOpen(true);else{scrollTo({top:0,behavior:"smooth"});setTimeout(()=>{const d=document.querySelector('#filters .fsec[data-fsec="cat"]')||document.querySelector('#filters .fsec');if(d){d.open=true;d.querySelector("summary")?.focus({preventScroll:true})}},250)}};
+    if(!location.hash.startsWith("#/catalogue")){openCatalogue({q:$("searchInput").value.trim()});setTimeout(open,innerWidth<=920?350:80)}else open()}
 });
 function renderNav(view){
   try{renderMcats(view)}catch(_){}
