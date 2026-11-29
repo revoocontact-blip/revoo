@@ -4399,6 +4399,41 @@ html[data-design] body .ap-list.conv-list{border:0!important;background:none!imp
  html[data-design="2"]:not([data-theme="light"]) body .top .search .search-filter .icon{color:#EBA488!important;stroke:#EBA488!important}
 }
 @media (max-width:680px){.search-filter .sf-l{display:none}#searchFilter{order:5}}
+
+/* ===== BLOC OUVERTURE V2 : tout en haut, compte à rebours ===== */
+html[data-design] body #view-home>.launch-box{order:-1!important;margin:0!important}
+html[data-design] body .launch-box.lb-pro{background:transparent!important;border:0!important;padding:18px 0 4px}
+.lb-pro .lb-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 40px;align-items:center;padding:28px 32px;border-radius:24px;background:linear-gradient(135deg,#2E3238 0%,#3A3433 60%,#5A3A2E 100%);color:#F6EFE7;box-shadow:0 18px 40px rgba(46,50,56,.18);position:relative;overflow:hidden}
+.lb-pro .lb-card::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(224,122,85,.35),transparent 70%);pointer-events:none}
+html[data-design] body .lb-pro .lb-kicker{margin:0 0 6px;color:#EBA488!important;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;background:none!important;padding:0!important}
+html[data-design] body .lb-pro h2{margin:0;color:#FFFFFF;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15;letter-spacing:-.01em}
+.lb-pro h2::first-letter{text-transform:uppercase}
+.lb-pro .lb-lead{margin:10px 0 0;color:#E6DCD2;line-height:1.5;max-width:560px}
+.lb-tiles{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.lb-tile{min-width:68px;padding:10px 8px 8px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);text-align:center;display:flex;flex-direction:column;gap:2px}
+.lb-tile b{font-size:1.75rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:#FFFFFF}
+.lb-tile small{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#D9CBBD}
+.lb-pro .lb-side{max-width:none;position:relative;z-index:1}
+html[data-design] body .lb-pro .lb-note{margin:0 0 12px;color:#E6DCD2!important;line-height:1.5}
+html[data-design] body .lb-pro .lb-note b{color:#FFFFFF!important}
+.lb-pro .lb-form{display:flex;gap:8px}
+html[data-design] body .lb-pro .lb-form .input{flex:1;min-width:0;background:#FFFFFF!important;color:#2E3238!important;border:0!important;min-height:48px;border-radius:999px!important;padding:0 18px}
+html[data-design] body .lb-pro .lb-form .btn{min-height:48px;border-radius:999px;white-space:nowrap}
+.lb-pro .lb-err:empty{display:none}
+html[data-design] body .lb-pro .lb-err{color:#FFC2B3!important;margin:8px 0 0}
+.lb-pro .lb-fine{margin:10px 0 0;font-size:12.5px;color:#CDBFB1}
+.lb-pro .lb-fine a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+html[data-design] body .lb-pro .lb-ghost{background:transparent!important;color:#FFFFFF!important;border:1.5px solid rgba(255,255,255,.55)!important;min-height:46px;border-radius:999px}
+html[data-design] body .lb-pro .lb-ghost:hover{background:rgba(255,255,255,.1)!important;border-color:#FFFFFF!important}
+.lb-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.lb-welcome .lb-card{background:linear-gradient(135deg,#B04E2E 0%,#8E3D22 100%)}
+.lb-welcome .lb-card::after{background:radial-gradient(circle,rgba(255,214,170,.35),transparent 70%)}
+html[data-design] body .lb-welcome .lb-kicker{color:#FFE3D2!important}
+html[data-design] body .lb-welcome .btn-primary{background:#FFFFFF!important;color:#8E3D22!important;border-color:#FFFFFF!important}
+@media (max-width:820px){.lb-pro .lb-card{grid-template-columns:1fr;padding:22px 20px;gap:18px;border-radius:20px}.lb-btns{justify-content:flex-start}}
+@media (max-width:480px){.lb-tile{min-width:0;flex:1}.lb-tile b{font-size:1.45rem}.lb-pro .lb-form{flex-direction:column}.lb-btns .btn{flex:1 1 100%;justify-content:center}html[data-design] body .launch-box.lb-pro{padding-top:12px}}
+html[data-design="2"][data-theme="dark"] .lb-pro:not(.lb-welcome) .lb-card{background:linear-gradient(135deg,#1F2226 0%,#2A2523 60%,#4A3026 100%);border:1px solid #3B4148}
+@media (prefers-color-scheme:dark){html[data-design="2"]:not([data-theme="light"]) .lb-pro:not(.lb-welcome) .lb-card{background:linear-gradient(135deg,#1F2226 0%,#2A2523 60%,#4A3026 100%);border:1px solid #3B4148}}
 </style>
 </head>
 <body>
@@ -5890,7 +5925,7 @@ function paintSite(){
   const a=st.announcement||(pauses.length?`En pause quelques instants : ${pauses.join(", ")}. Merci de ta patience !`:"");
   if(bar){bar.hidden=!a;if(a){bar.querySelector("span").textContent=a;bar.classList.toggle("alert",st.announcement_level==="alerte"||(!st.announcement&&pauses.length>0))}}
   renderMaintenance();
-  {const lb=$("launchBar"),at=launchAt();if(lb)lb.textContent=at?` · Ouverture le ${new Date(at).toLocaleDateString("fr-FR",{day:"numeric",month:"long",timeZone:"Europe/Paris"})}`:""}
+  {const lb=$("launchBar"),at=launchAt();if(lb)lb.textContent=at?` · Ouverture le ${parisDate(at,{day:"numeric",month:"long"})}`:""}
   if(!$("view-home").hidden)renderLaunchBox();
 }
 function renderMaintenance(preview){
@@ -8030,17 +8065,32 @@ document.addEventListener("click",async e=>{
 const launchAt=()=>{const v=(typeof site!=="undefined"&&site.settings||{}).launch_at;const t=v?Date.parse(v):0;return t>Date.now()?t:0};
 function countdownTxt(t){const ms=t-Date.now();if(ms<=0)return "";const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?`J-${d} · ${h} h ${m} min`:`${h} h ${m} min`}
 let launchTimer=null,launchSent=false;
+const WELCOME_DAYS=15;   // après l'ouverture : message de bienvenue pendant 15 jours, puis plus rien
+const launchRaw=()=>{const v=(typeof site!=="undefined"&&site.settings||{}).launch_at;return v?Date.parse(v)||0:0};
+const parisDate=(t,o)=>new Date(t).toLocaleDateString("fr-FR",{...o,timeZone:"Europe/Paris"}).replace(/(^|\s)1 /,"$11er ");
+const parisHour=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).replace(":"," h ").replace(/ h 00$/," h");
+function lbTiles(t){const ms=Math.max(0,t-Date.now()),v=[Math.floor(ms/864e5),Math.floor(ms%864e5/36e5),Math.floor(ms%36e5/6e4),Math.floor(ms%6e4/1e3)];
+  return [["jours","jour"],["heures","heure"],["min","min"],["s","s"]].map(([pl,sg],i)=>`<span class="lb-tile"><b>${String(v[i]).padStart(i?2:1,"0")}</b><small>${v[i]>1||i>1?pl:sg}</small></span>`).join("")}
 function renderLaunchBox(){
-  const box=$("launchBox");if(!box)return;
-  const show=CONFIG.vitrine;box.hidden=!show;if(!show){clearInterval(launchTimer);return}
-  const at=launchAt();
-  const head=at?`<p class="lb-kicker">Ouverture des achats</p><h2 id="launchTitle">${new Date(at).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Paris"})} à ${new Date(at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).replace(":"," h ").replace(/ h 00$/," h")}</h2><p class="lb-count" aria-live="off"><span id="lbCount">${countdownTxt(at)}</span></p>`
-    :`<p class="lb-kicker">Bientôt</p><h2 id="launchTitle">Les achats ouvrent très bientôt</h2>`;
-  const form=state.user?`<p class="small lb-note">Tu as un compte : clique sur « Me prévenir » sur les articles qui te plaisent, on te prévient dès l’ouverture.</p>`
-    :launchSent?`<p class="small lb-note"><b>C’est noté !</b> On te prévient par e-mail ${at?"la veille et ":""}le jour de l’ouverture.</p>`
-    :`<form class="lb-form" id="launchForm" novalidate><label class="sr-only" for="lbEmail">Ton adresse e-mail</label><input class="input" id="lbEmail" type="email" autocomplete="email" placeholder="Ton e-mail" maxlength="200" required><button class="btn btn-primary" type="submit">Préviens-moi</button></form><p class="small lb-note">${at?"Un e-mail la veille et un le jour de l’ouverture":"Un e-mail le jour de l’ouverture"}. Désinscription en un clic. <a class="link" href="#/confidentialite">Confidentialité</a></p><p class="error small" id="lbErr" role="alert"></p>`;
-  box.innerHTML=`<div class="wrap lb-in"><div>${head}</div><div class="lb-side">${form}</div></div>`;
-  clearInterval(launchTimer);if(at)launchTimer=setInterval(()=>{const el=$("lbCount");if(!el||$("view-home").hidden){clearInterval(launchTimer);return}el.textContent=countdownTxt(at)||"C’est l’heure !"},30000);
+  const box=$("launchBox");if(!box)return;clearInterval(launchTimer);
+  const L=launchRaw(),now=Date.now();
+  const welcome=!CONFIG.vitrine&&L&&now>=L&&now<L+WELCOME_DAYS*864e5;
+  if(!CONFIG.vitrine&&!welcome){box.hidden=true;return}
+  box.hidden=false;
+  if(welcome){
+    box.className="launch-box lb-pro lb-welcome";
+    box.innerHTML=`<div class="wrap"><div class="lb-card"><div class="lb-main"><p class="lb-kicker">C’est parti</p><h2 id="launchTitle">Bienvenue sur Orleoo : les achats sont ouverts !</h2><p class="lb-lead">Vêtements et livres de seconde main, entre particuliers, avec un paiement protégé jusqu’à la réception. Merci d’être là depuis le début.</p></div><div class="lb-side lb-btns"><a class="btn btn-primary" href="#/catalogue">Découvrir les articles</a><a class="btn lb-ghost" href="#/vendre">Vendre un article</a></div></div></div>`;
+    return;
+  }
+  const at=L>now?L:0;
+  box.className="launch-box lb-pro";
+  const head=at?`<p class="lb-kicker">Ouverture des achats</p><h2 id="launchTitle">${parisDate(at,{weekday:"long",day:"numeric",month:"long"})} à ${parisHour(at)}</h2><div class="lb-tiles" id="lbCount" role="timer" aria-label="Temps avant l’ouverture">${lbTiles(at)}</div>`
+    :`<p class="lb-kicker">Bientôt</p><h2 id="launchTitle">${L&&L<=now?"L’ouverture des achats arrive dans quelques instants":"Les achats ouvrent très bientôt"}</h2>`;
+  const form=state.user?`<p class="lb-note"><b>Tu as un compte.</b> Clique sur « Me prévenir » sur les articles qui te plaisent : on te prévient dès l’ouverture.</p><a class="btn lb-ghost" href="#/catalogue">Voir les articles</a>`
+    :launchSent?`<p class="lb-note"><b>C’est noté !</b> On te prévient par e-mail ${at?"la veille et ":""}le jour de l’ouverture.</p>`
+    :`<p class="lb-note"><b>Sois prévenu(e) de l’ouverture.</b> Un e-mail la veille et un le jour J.</p><form class="lb-form" id="launchForm" novalidate><label class="sr-only" for="lbEmail">Ton adresse e-mail</label><input class="input" id="lbEmail" type="email" autocomplete="email" placeholder="Ton e-mail" maxlength="200" required><button class="btn btn-primary" type="submit">Préviens-moi</button></form><p class="small lb-err error" id="lbErr" role="alert"></p><p class="lb-fine">Désinscription en un clic. <a href="#/confidentialite">Confidentialité</a></p>`;
+  box.innerHTML=`<div class="wrap"><div class="lb-card"><div class="lb-main">${head}</div><div class="lb-side">${form}</div></div></div>`;
+  if(at)launchTimer=setInterval(()=>{const el=$("lbCount");if(!el||$("view-home").hidden){clearInterval(launchTimer);return}if(Date.now()>=at){renderLaunchBox();return}el.innerHTML=lbTiles(at)},1000);
 }
 document.addEventListener("submit",async e=>{
   if(e.target.id!=="launchForm")return;e.preventDefault();const v=$("lbEmail").value.trim();
