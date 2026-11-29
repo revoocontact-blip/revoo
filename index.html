@@ -4846,7 +4846,7 @@ const CONFIG = {
   // live:false = le site reste en démo ; pour tester : ajouter ?stripe=test à l'adresse du site (?stripe=off pour arrêter).
   stripe: {
     live: false,
-    testForAll: true,   // true = tout le monde passe par Stripe en mode test (aucun argent réel) ; false = seulement avec ?stripe=test
+    testForAll: false,   // true = tout le monde passe par Stripe en mode test (aucun argent réel) ; false = seulement avec ?stripe=test
     test: { links: {pro:"https://buy.stripe.com/test_28E14p3D40IA1Yo6JzaEE00", max:"https://buy.stripe.com/test_eVq6oJ2z076YgTi2tjaEE01", ultra:"https://buy.stripe.com/test_9B63cx4H876Y32s6JzaEE02"}, portal: "https://billing.stripe.com/p/login/test_28E14p3D40IA1Yo6JzaEE00" },
     prod: { links: {pro:"", max:"", ultra:""}, portal: "" }
   },
@@ -6907,7 +6907,7 @@ function subscriptionsPage(){
     <p class="crumbs"><a href="#/">Accueil</a> › Abonnements</p>
     <header class="plans-hero"><h1>Vends plus, et plus vite.</h1>
       <p>Des mises en avant chaque mois, plus de photos et une boutique à ton image. <b>Sans engagement</b>, résiliable en 3 clics.</p>
-      ${stripeOn()&&!CONFIG.stripe.live?`<p class="plans-demo"><b>Mode test</b> : aucun argent réel n’est prélevé. Sur la page de paiement, utilise la carte <b>4242 4242 4242 4242</b>, une date future et n’importe quel code.</p>`:demo?`<p class="plans-demo">Version de démonstration : l’abonnement s’active sans paiement.</p>`:""}</header>
+      ${stripeOn()&&!CONFIG.stripe.live?`<p class="plans-demo"><b>Mode test</b> (visible par toi seul) : aucun argent réel n’est prélevé. Sur la page de paiement, utilise la carte <b>4242 4242 4242 4242</b>, une date future et n’importe quel code. <a class="link" href="?stripe=off#/abonnements">Quitter le mode test</a></p>`:demo?`<p class="plans-demo">Version de démonstration : l’abonnement s’active sans paiement.</p>`:""}</header>
     <div class="plans">${Object.keys(PLANS).map(k=>{const p=PLANS[k];return `<article class="plan plan-card-${k}${k==="max"?" plan-popular":""}" aria-labelledby="plan-${k}">
       ${k==="max"?`<span class="plan-ribbon">Le plus choisi</span>`:""}
       <div class="plan-top"><h2 id="plan-${k}"><span class="plan-badge plan-${k}">${p.short}</span> ${p.name}</h2><p class="plan-pitch">${p.pitch}</p>
