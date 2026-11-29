@@ -4434,6 +4434,37 @@ html[data-design] body .lb-welcome .btn-primary{background:#FFFFFF!important;col
 @media (max-width:480px){.lb-tile{min-width:0;flex:1}.lb-tile b{font-size:1.45rem}.lb-pro .lb-form{flex-direction:column}.lb-btns .btn{flex:1 1 100%;justify-content:center}html[data-design] body .launch-box.lb-pro{padding-top:12px}}
 html[data-design="2"][data-theme="dark"] .lb-pro:not(.lb-welcome) .lb-card{background:linear-gradient(135deg,#1F2226 0%,#2A2523 60%,#4A3026 100%);border:1px solid #3B4148}
 @media (prefers-color-scheme:dark){html[data-design="2"]:not([data-theme="light"]) .lb-pro:not(.lb-welcome) .lb-card{background:linear-gradient(135deg,#1F2226 0%,#2A2523 60%,#4A3026 100%);border:1px solid #3B4148}}
+
+/* ===== INSTALLER L'APPLI ===== */
+.inst{display:grid;gap:16px}
+.inst-now{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:16px 18px;border-radius:18px;background:var(--surface,#fff);border:1.5px solid #B04E2E}
+.inst-now p{margin:2px 0 0}.inst-now .btn{display:inline-flex;align-items:center;gap:8px}.inst-now .icon{width:18px;height:18px;margin:0}
+.inst-why{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.inst-why li{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line,#E6DCCF);font-size:.93rem}
+.inst-why .icon{width:20px;height:20px;flex:none;color:#B04E2E;margin:0}
+.inst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.inst-card{padding:20px;border-radius:18px;background:var(--surface,#fff);border:1px solid var(--line,#E6DCCF)}
+.inst-card.hi{border:1.5px solid #B04E2E;box-shadow:0 10px 28px rgba(176,78,46,.10)}
+.inst-card h2{font-size:1.15rem;margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.inst-you{font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:99px;background:#F8E9DF;color:#963F22}
+.inst-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.inst-steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.45}
+.inst-n{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:#F8E9DF;color:#963F22;font-weight:800;font-size:.85rem}
+html[data-design="2"][data-theme="dark"] :is(.inst-now,.inst-why li,.inst-card){background:#2F3439;border-color:#49515A}
+html[data-design="2"][data-theme="dark"] .inst-card.hi,html[data-design="2"][data-theme="dark"] .inst-now{border-color:#E07A55}
+html[data-design="2"][data-theme="dark"] :is(.inst-n,.inst-you){background:#3B3430;color:#EBA488}
+html[data-design="2"][data-theme="dark"] .inst-why .icon{color:#EBA488}
+@media (prefers-color-scheme:dark){
+ html[data-design="2"]:not([data-theme="light"]) :is(.inst-now,.inst-why li,.inst-card){background:#2F3439;border-color:#49515A}
+ html[data-design="2"]:not([data-theme="light"]) .inst-card.hi,html[data-design="2"]:not([data-theme="light"]) .inst-now{border-color:#E07A55}
+ html[data-design="2"]:not([data-theme="light"]) :is(.inst-n,.inst-you){background:#3B3430;color:#EBA488}
+ html[data-design="2"]:not([data-theme="light"]) .inst-why .icon{color:#EBA488}
+}
+/* ===== Loo et menu : le défilement reste dans la fenêtre ===== */
+#chatLog,.chat-quick,#mobMenu,.mm-inner,#acctMenu{overscroll-behavior:contain}
+@media (max-width:680px){html:has(body.chat-open),body.chat-open,html:has(body.menu-open),body.menu-open{overflow:hidden!important}}
+.ap-body .sub-panel>h2,.ap-body .invite>h2{display:none}
+.ap-body .invite>p.muted:first-of-type{margin-top:0}
 </style>
 </head>
 <body>
@@ -7501,12 +7532,15 @@ const AP_PAGES={
   annonces:{ic:"list",t:"Mes annonces",s:"Tes articles en vente : modifie-les, mets-les en avant ou marque-les vendus.",a:["Vendre un article","#/vendre","plus"]},
   alertes:{ic:"bell",t:"Alertes",s:"Tes recherches enregistrées, les vendeurs que tu suis et les baisses de prix.",a:["Créer une alerte","#/catalogue","search"]},
   offres:{ic:"tag",t:"Offres",s:"Les prix proposés sur tes articles, et ceux que tu as proposés."},
-  panier:{ic:"bag",t:"Panier",s:"Les articles que tu as mis de côté pour les acheter."}};
+  panier:{ic:"bag",t:"Panier",s:"Les articles que tu as mis de côté pour les acheter."},
+  abonnement:{ic:"crown",k:"Mon compte",t:"Mon abonnement",s:"Ta formule vendeur, tes mises en avant du mois et la gestion de ton abonnement."},
+  parrainage:{ic:"gift",k:"Mon compte",t:"Inviter des amis",s:"Partage ton lien : chaque personne qui s’inscrit avec devient ton filleul."},
+  application:{ic:"phone",k:"Orleoo sur ton téléphone",t:"Installer l’appli",s:"Ajoute Orleoo à l’écran d’accueil de ton téléphone : il s’ouvre en plein écran, comme une vraie application, sans rien télécharger sur un store."}};
 const apIc=k=>xIc[k]?xSvg(k):mIc(k);
 const plur=(n,one,many)=>`${n} ${n>1?many:one}`;
 function apHead(k,count,facts){const c=AP_PAGES[k];
   return `<div class="xpage ap-xpage"><p class="crumbs ap-crumbs"><a href="#/">Accueil</a> › ${c.t}</p>
-  <header class="x-hero ap-hero"><div class="x-hero-main"><span class="x-hero-ic">${apIc(c.ic)}</span><p class="x-kicker">Mon activité</p><h1>${c.t}${count?` <span class="ap-count">${count}</span>`:""}</h1><p class="x-lead">${c.s}</p>${c.a?`<div class="ap-hero-btns"><a class="btn btn-primary ap-act" href="${c.a[1]}">${mIc(c.a[2])}<span>${c.a[0]}</span></a></div>`:""}</div>
+  <header class="x-hero ap-hero"><div class="x-hero-main"><span class="x-hero-ic">${apIc(c.ic)}</span><p class="x-kicker">${c.k||"Mon activité"}</p><h1>${c.t}${count?` <span class="ap-count">${count}</span>`:""}</h1><p class="x-lead">${c.s}</p>${c.a?`<div class="ap-hero-btns"><a class="btn btn-primary ap-act" href="${c.a[1]}">${mIc(c.a[2])}<span>${c.a[0]}</span></a></div>`:""}</div>
   ${false&&facts&&facts.length?`<aside class="x-facts" aria-label="En bref"><p class="x-facts-t">En bref</p><ul>${facts.map(([ic,t])=>`<li><span>${apIc(ic)}</span>${t}</li>`).join("")}</ul></aside>`:""}</header></div>`}
 function apEmpty(ic,t,txt,cta){return `<div class="ap-empty"><span class="ap-empty-ic" aria-hidden="true">${mIc(ic)}</span><b>${t}</b><p>${txt}</p>${cta&&cta.length?`<div class="ap-empty-btns">${cta.map(([l,h],i)=>`<a class="btn ${i?"btn-outline":"btn-primary"}" href="${h}">${l}</a>`).join("")}</div>`:""}</div>`}
 const apF={msg:"all",ann:"all",off:"recues",fav:"recent"};
@@ -7703,7 +7737,6 @@ function renderAccount(tab){
     const w=walletTotals(), tm=themeMode();
     body=`<div class="settings">
     <div class="settings-col">
-      ${inviteHtml()}${installHtml()}
       <form class="panel" id="profileForm" novalidate>
         <h2>Profil public</h2>
         <p class="muted small"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-2px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg> Visible par tous les membres, sur ton profil et tes annonces.</p>
@@ -7745,13 +7778,6 @@ function renderAccount(tab){
       </form>
     </div>
     <div class="settings-col">
-      ${subscriptionPanel()}
-      <div class="panel wallet-mini">
-        <h2>Mon solde</h2>
-        <div class="wallet-row"><div><span class="muted small">Disponible</span><b>${eur(w.ready)}</b></div><div><span class="muted small">En attente</span><b>${eur(w.pending)}</b></div></div>
-        <p class="muted small">${payOn()?"L’argent de tes ventes arrive ici après la confirmation de réception par l’acheteur.":"Pendant le lancement, les acheteurs te paient directement. Ton solde servira avec Orleoo Pay, le paiement intégré à venir."}</p>
-        ${payOn()?`<a class="btn btn-outline" href="#/compte/portemonnaie">Gérer mon porte-monnaie</a>`:""}
-      </div>
       <div class="panel">
         <h2>Préférences</h2>
         <div class="set-row"><div><b>Apparence</b><small>Choisis le thème du site.</small></div>
@@ -7790,13 +7816,15 @@ function renderAccount(tab){
   const myListings=state.remote.filter(p=>p.mine&&p.status==="active").length, rt=ratingOf(state.user.id);
   const since=state.user.createdAt?new Date(state.user.createdAt).toLocaleDateString("fr-FR",{month:"long",year:"numeric"}):"";
   $("accountTitle").textContent="Mon compte";
-  if(["annonces","alertes","offres"].includes(accountTab)){
+  if(["annonces","alertes","offres","abonnement","parrainage"].includes(accountTab)){
+    if(accountTab==="abonnement")body=subscriptionPanel();
+    if(accountTab==="parrainage"){if(!growth.loaded&&!state._growthAsk){state._growthAsk=true;loadGrowth().then(()=>{state._growthAsk=false;if(location.hash.startsWith("#/compte/parrainage"))renderView()})}body=inviteHtml()}
     $("view-compte").classList.add("ap-mode");
-    const cnt=accountTab==="annonces"?mine.filter(l=>l.status==="active").length:accountTab==="offres"?(()=>{try{return offerTodo()}catch(_){return 0}})():(growth.hits||[]).filter(h=>!h.seen_at).length+latestDrops().filter(d=>!d.seen_at).length+(growth.fhits||[]).filter(h=>!h.seen_at).length;
+    const cnt=accountTab==="annonces"?mine.filter(l=>l.status==="active").length:accountTab==="offres"?(()=>{try{return offerTodo()}catch(_){return 0}})():accountTab==="alertes"?(growth.hits||[]).filter(h=>!h.seen_at).length+latestDrops().filter(d=>!d.seen_at).length+(growth.fhits||[]).filter(h=>!h.seen_at).length:0;
     let facts=[];
     if(accountTab==="annonces"){const on=mine.filter(l=>l.status==="active"),sold=mine.filter(l=>l.status!=="active"&&l.status!=="removed").length;facts=[["list",plur(on.length,"annonce en ligne","annonces en ligne")],["check",plur(sold,"vendue","vendues")],["euro","En vente : "+eur(on.reduce((t,l)=>t+l.price,0))],["heart","Mise en ligne gratuite"]]}
     else if(accountTab==="alertes"){const nf=(growth.follows||[]).length,nd=latestDrops().length,nw=cnt;facts=[["search",`${(growth.searches||[]).length}/10 recherches enregistrées`],["user",plur(nf,"vendeur suivi","vendeurs suivis")],["tag",plur(nd,"baisse de prix","baisses de prix")],["bell",nw?plur(nw,"nouveauté","nouveautés"):"Aucune nouveauté"]]}
-    else {const me=state.user.id,rec=(offers.list||[]).filter(o=>o.seller_id===me).length,sent=(offers.list||[]).filter(o=>o.buyer_id===me).length;facts=[["tag",plur(rec,"offre reçue","offres reçues")],["chat",plur(sent,"offre envoyée","offres envoyées")],["clock","48 h pour payer après accord"],["euro","Jamais sous la moitié du prix"]]}
+    else if(accountTab==="offres"){const me=state.user.id,rec=(offers.list||[]).filter(o=>o.seller_id===me).length,sent=(offers.list||[]).filter(o=>o.buyer_id===me).length;facts=[["tag",plur(rec,"offre reçue","offres reçues")],["chat",plur(sent,"offre envoyée","offres envoyées")],["clock","48 h pour payer après accord"],["euro","Jamais sous la moitié du prix"]]}
     el.innerHTML=apHead(accountTab,cnt,facts)+noticesHtml()+`<div class="ap-body">${body}</div>`;
     const nr=$("noticesRead");if(nr)nr.addEventListener("click",async()=>{await sb.rpc("mark_notices_read");team.notices.forEach(n=>n.read_at=n.read_at||new Date().toISOString());renderView()});
     watchImages(el);return;
@@ -8245,7 +8273,7 @@ document.addEventListener("click",async e=>{const g=e.target.closest("[data-gift
 /* Application installable */
 let installEvt=null;
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(location.hash.startsWith("#/compte"))renderView()});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(location.hash.startsWith("#/application"))renderView()});
 window.addEventListener("appinstalled",()=>{installEvt=null;toast("Orleoo est installé sur ton appareil !");if(location.hash.startsWith("#/compte"))renderView()});
 const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -8255,7 +8283,7 @@ function installHtml(){
   if(isIOS())return `<div class="panel install"><h2>Installer l’appli Orleoo</h2><p class="muted small">Sur iPhone ou iPad, dans Safari : touche le bouton <b>Partager</b> (le carré avec une flèche), puis <b>« Sur l’écran d’accueil »</b>.</p></div>`;
   return "";
 }
-document.addEventListener("click",async e=>{if(!e.target.closest("[data-install]")||!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(_){}installEvt=null;if(location.hash.startsWith("#/compte"))renderView()});
+document.addEventListener("click",async e=>{if(!e.target.closest("[data-install]")||!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(_){}installEvt=null;if(location.hash.startsWith("#/application"))renderView()});
 
 /* Guide de bienvenue (une seule fois, après l'inscription) */
 
@@ -8778,7 +8806,21 @@ function pagePret(){
       ["Un article prêté peut-il être vendu ?","Oui, l’annonce reste en vente. Si l’article est vendu ou retiré, les demandes de prêt pas encore commencées sont annulées."]],
     ctaTitle:SOON.pret?"En attendant le prêt":"Prêt(e) à prêter ?",ctaText:SOON.pret?"Découvre les articles en ligne, ou mets en ligne ceux que tu aimerais prêter plus tard.":"Mets un article en ligne en cochant « Proposer aussi au prêt », ou trouve ce que tu veux emprunter.",cta:SOON.pret?[["Voir les articles","#/catalogue"],["Mettre un article en ligne","#/vendre"]]:[["Voir les articles à emprunter","#/catalogue?pret"],["Mettre un article en ligne","#/vendre"]]});
 }
+function pageApplication(){
+  const ios=isIOS(),android=/Android/i.test(navigator.userAgent),done=isStandalone();
+  const step=(n,t)=>`<li><span class="inst-n" aria-hidden="true">${n}</span><span>${t}</span></li>`;
+  const card=(id,title,sub,steps,hi)=>`<section class="inst-card${hi?" hi":""}" aria-labelledby="${id}"><h2 id="${id}">${title}${hi?' <span class="inst-you">Ton appareil</span>':""}</h2><p class="muted small">${sub}</p><ol class="inst-steps">${steps.map((x,i)=>step(i+1,x)).join("")}</ol></section>`;
+  const iphone=card("instIos","iPhone et iPad","Avec Safari (l’installation ne marche pas depuis une autre appli).",["Ouvre <b>Orleoo</b> dans <b>Safari</b>.","Touche le bouton <b>Partager</b> : le carré avec une flèche vers le haut, en bas de l’écran.","Fais défiler et touche <b>« Sur l’écran d’accueil »</b>.","Touche <b>Ajouter</b> en haut à droite : l’icône Orleoo apparaît avec tes applis."],ios);
+  const andr=card("instAndroid","Android","Avec Chrome (ou le navigateur Samsung).",["Ouvre Orleoo dans <b>Chrome</b>.","Touche le menu <b>⋮</b> en haut à droite.","Touche <b>« Installer l’application »</b> ou <b>« Ajouter à l’écran d’accueil »</b>.","Confirme avec <b>Installer</b> : l’icône Orleoo apparaît avec tes applis."],android);
+  const pc=card("instPc","Ordinateur","Avec Chrome ou Edge.",["Ouvre Orleoo dans <b>Chrome</b> ou <b>Edge</b>.","Clique sur l’icône d’installation à droite de la barre d’adresse (un écran avec une flèche).","Clique sur <b>Installer</b> : Orleoo s’ouvre dans sa propre fenêtre."],!ios&&!android);
+  return apHead("application")+`<div class="inst">
+    ${done?`<div class="ap-soon inst-ok"><span class="ap-soon-ic" aria-hidden="true">${mIc("phone")}</span><div><b>C’est fait : tu utilises déjà l’appli Orleoo.</b><p>Tu l’as ouverte depuis ton écran d’accueil. Rien d’autre à faire.</p></div></div>`
+      :installEvt?`<div class="inst-now"><div><b>Installation en un clic</b><p class="muted small">Ton navigateur peut installer Orleoo directement.</p></div><button type="button" class="btn btn-primary" data-install>${mIc("phone")} Installer maintenant</button></div>`:""}
+    <ul class="inst-why"><li>${mIc("phone")}<span><b>En plein écran</b>, sans la barre du navigateur</span></li><li>${mIc("plus")}<span><b>Un seul toucher</b> depuis ton écran d’accueil</span></li><li>${mIc("lock")}<span><b>Gratuit et léger</b> : rien à télécharger sur un store, toujours à jour</span></li></ul>
+    <div class="inst-grid">${[iphone,andr,pc].sort((a,b)=>(b.includes(" hi\"")?1:0)-(a.includes(" hi\"")?1:0)).join("")}</div></div>`;
+}
 const PAGES={
+  "application":()=>pageApplication(),
   "echanger":()=>pageEchanger(),
   "main-propre":()=>pageMainPropre(),
   "pret":()=>pagePret(),
@@ -8860,7 +8902,7 @@ function updateCounts(){
     {const h=document.querySelector(".acct-menu-head");if(h)h.onclick=()=>{location.hash="#/vendeur/"+hu.id;setAcctMenu(false)}}}
 }
 // Pages d'information qu'un compte modération peut consulter (règles, aide, mentions)
-const MOD_INFO_PAGES=["aide","charte","securite","fonctionnement","echanger","main-propre","pret","a-propos","conditions","confidentialite","mentions-legales"];
+const MOD_INFO_PAGES=["application","aide","charte","securite","fonctionnement","echanger","main-propre","pret","a-propos","conditions","confidentialite","mentions-legales"];
 function renderView(){
   const [name="",arg]=location.hash.replace(/^#\/?/,"").split("?")[0].split("/").map(decodeURIComponent);
   if(name!=="compte"&&name!=="desinscription")state.returnTo=location.hash||"#/";   // page où revenir après connexion
@@ -9292,7 +9334,7 @@ const MI={home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4v-9Z"/>',search:'<circle cx
   loop:'<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/>',tag:'<path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
   swap:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',shield:'<path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',crown:'<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8Z"/>',
-  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',plus:'<path d="M12 5v14M5 12h14"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',mod:'<path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/>'};
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',plus:'<path d="M12 5v14M5 12h14"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3.5 7 8 12 8Zm0 0s1.5-5 4-4.5S17 8 12 8Z"/>',mod:'<path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/>'};
 const mIc=k=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${MI[k]}</svg>`;
 function menuHtml(){
   const u=state.user,mod=!!(u&&state.isAdmin),cur=location.hash||"#/";
@@ -9326,7 +9368,8 @@ function menuHtml(){
   ${mod?group("Modération",row("#/compte/moderation","mod","Console de modération","Signalements, membres, annonces")):""}
   ${mod?"":group("Découvrir",row("#/catalogue","search","Tous les articles","Vêtements et livres","",'data-new="1"')+row("#/univers/mode","shirt","Mode","Femme, homme, enfant")+row("#/univers/livres","book","Livres","Romans, BD, jeunesse…"))}
   ${group("Services Orleoo",row("#/main-propre","shield","Main propre","Voir l’article avant de payer")+(SOON.echange?soonRow("#/echanger","swap","Échanger","Ton article contre le sien"):row("#/echanger","swap","Échanger","Ton article contre le sien"))+(SOON.pret?soonRow("#/pret","loop","Prêt entre membres","Prêter et emprunter"):row("#/pret","loop","Prêt entre membres","Prêter et emprunter")))}
-  ${group("Aide et compte",(u&&!mod?row("#/compte/profil","gear","Paramètres","Profil, apparence, abonnement, notifications"):"")+`<button type="button" class="m3-row" data-mm-loo>${looIc}<span class="m3-l">Poser une question à Loo<small>Réponse immédiate</small></span></button>`+row("#/aide","help","Centre d’aide","Questions fréquentes"))}
+  ${u&&!mod?group("Mon compte",row("#/compte/abonnement","crown","Mon abonnement",subs.mine?PLANS[subs.mine.plan].name:"Pro, Max ou Ultra")+row("#/compte/parrainage","gift","Inviter des amis","Ton lien de parrainage")+(payOn()?row("#/compte/portemonnaie","bag","Mon solde","Ventes et versements"):"")+row("#/application","phone","Installer l’appli","Sur ton écran d’accueil")+row("#/compte/profil","gear","Paramètres","Profil, sécurité, préférences")):""}
+  ${group("Aide",`<button type="button" class="m3-row" data-mm-loo>${looIc}<span class="m3-l">Poser une question à Loo<small>Réponse immédiate</small></span></button>`+row("#/aide","help","Centre d’aide","Questions fréquentes")+(u&&!mod?"":row("#/application","phone","Installer l’appli","Sur ton écran d’accueil")))}
   ${u?`<button type="button" class="m3-out" data-mm-out id="mmLogout">${mIc("out")} Se déconnecter</button>`:""}
   <p class="m2-foot"><a href="#/a-propos">À propos</a><a href="#/conditions">Conditions</a><a href="#/confidentialite">Confidentialité</a><a href="#/mentions-legales">Mentions légales</a></p>`;
 }
