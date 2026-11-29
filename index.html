@@ -4382,6 +4382,7 @@ html[data-design] body .ap-list.conv-list{border:0!important;background:none!imp
  #view-messages.ap-mode .ap-list{grid-template-columns:1fr!important}
 }
 @media (min-width:1500px){.ap-body .ap-list{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))!important}}
+.x-hero:not(:has(.x-facts)){grid-template-columns:minmax(0,1fr)!important}
 </style>
 </head>
 <body>
@@ -7425,7 +7426,7 @@ const plur=(n,one,many)=>`${n} ${n>1?many:one}`;
 function apHead(k,count,facts){const c=AP_PAGES[k];
   return `<div class="xpage ap-xpage"><p class="crumbs ap-crumbs"><a href="#/">Accueil</a> › ${c.t}</p>
   <header class="x-hero ap-hero"><div class="x-hero-main"><span class="x-hero-ic">${apIc(c.ic)}</span><p class="x-kicker">Mon activité</p><h1>${c.t}${count?` <span class="ap-count">${count}</span>`:""}</h1><p class="x-lead">${c.s}</p>${c.a?`<div class="ap-hero-btns"><a class="btn btn-primary ap-act" href="${c.a[1]}">${mIc(c.a[2])}<span>${c.a[0]}</span></a></div>`:""}</div>
-  ${facts&&facts.length?`<aside class="x-facts" aria-label="En bref"><p class="x-facts-t">En bref</p><ul>${facts.map(([ic,t])=>`<li><span>${apIc(ic)}</span>${t}</li>`).join("")}</ul></aside>`:""}</header></div>`}
+  ${false&&facts&&facts.length?`<aside class="x-facts" aria-label="En bref"><p class="x-facts-t">En bref</p><ul>${facts.map(([ic,t])=>`<li><span>${apIc(ic)}</span>${t}</li>`).join("")}</ul></aside>`:""}</header></div>`}
 function apEmpty(ic,t,txt,cta){return `<div class="ap-empty"><span class="ap-empty-ic" aria-hidden="true">${mIc(ic)}</span><b>${t}</b><p>${txt}</p>${cta&&cta.length?`<div class="ap-empty-btns">${cta.map(([l,h],i)=>`<a class="btn ${i?"btn-outline":"btn-primary"}" href="${h}">${l}</a>`).join("")}</div>`:""}</div>`}
 const apF={msg:"all",ann:"all",off:"recues",fav:"recent"};
 const apChips=(name,opts)=>`<div class="ap-chips" role="group" aria-label="Filtrer">${opts.filter(Boolean).map(([v,l,n])=>`<button type="button" class="ap-chip" data-apf="${name}" data-v="${v}" aria-pressed="${apF[name]===v}">${l}${n!=null?`<span class="ap-chip-n">${n}</span>`:""}</button>`).join("")}</div>`;
@@ -8623,7 +8624,7 @@ const xSvg=k=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${xIc[k]
 function xPage(o){
   return `<div class="xpage"><p class="crumbs"><a href="#/">Accueil</a> › ${o.crumb}</p>
   <header class="x-hero"><div class="x-hero-main"><span class="x-hero-ic">${xSvg(o.ic)}</span><p class="x-kicker">${o.kicker}${o.soon?' <span class="soon-pill">Bientôt</span>':""}</p><h1>${o.title}</h1><p class="x-lead">${o.lead}</p>${o.note?`<p class="note x-note">${o.note}</p>`:""}</div>
-  <aside class="x-facts" aria-label="En bref"><p class="x-facts-t">En bref</p><ul>${o.facts.map(([ic,t])=>`<li><span>${xSvg(ic)}</span>${t}</li>`).join("")}</ul></aside></header>
+  ${o.self==="#/echanger"||o.self==="#/pret"?`<aside class="x-facts" aria-label="En bref"><p class="x-facts-t">En bref</p><ul>${o.facts.map(([ic,t])=>`<li><span>${xSvg(ic)}</span>${t}</li>`).join("")}</ul></aside>`:""}</header>
   <section class="x-sec"><h2>${o.stepsTitle||"Comment ça marche"}</h2><ol class="x-steps">${o.steps.map(([ic,t,d],i)=>`<li><span class="x-step-n" aria-hidden="true">${i+1}</span><span class="x-step-ic">${xSvg(ic)}</span><b>${t}</b><p>${d}</p></li>`).join("")}</ol></section>
   ${o.rules?`<section class="x-sec"><h2>${o.rulesTitle||"Les règles"}</h2><ul class="x-rules">${o.rules.map(([ic,t,d])=>`<li><span class="x-rule-ic">${xSvg(ic)}</span><div><b>${t}</b><p>${d}</p></div></li>`).join("")}</ul></section>`:""}
   <div class="x-bottom"><section class="x-sec x-faq-sec"><h2>Questions fréquentes</h2><div class="x-faq">${o.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>
