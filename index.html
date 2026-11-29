@@ -5890,7 +5890,7 @@ function paintSite(){
   const a=st.announcement||(pauses.length?`En pause quelques instants : ${pauses.join(", ")}. Merci de ta patience !`:"");
   if(bar){bar.hidden=!a;if(a){bar.querySelector("span").textContent=a;bar.classList.toggle("alert",st.announcement_level==="alerte"||(!st.announcement&&pauses.length>0))}}
   renderMaintenance();
-  {const lb=$("launchBar"),at=launchAt();if(lb)lb.textContent=at?` · Ouverture le ${new Date(at).toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}`:""}
+  {const lb=$("launchBar"),at=launchAt();if(lb)lb.textContent=at?` · Ouverture le ${new Date(at).toLocaleDateString("fr-FR",{day:"numeric",month:"long",timeZone:"Europe/Paris"})}`:""}
   if(!$("view-home").hidden)renderLaunchBox();
 }
 function renderMaintenance(preview){
@@ -8034,7 +8034,7 @@ function renderLaunchBox(){
   const box=$("launchBox");if(!box)return;
   const show=CONFIG.vitrine;box.hidden=!show;if(!show){clearInterval(launchTimer);return}
   const at=launchAt();
-  const head=at?`<p class="lb-kicker">Ouverture des achats</p><h2 id="launchTitle">${new Date(at).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} à ${new Date(at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}</h2><p class="lb-count" aria-live="off"><span id="lbCount">${countdownTxt(at)}</span></p>`
+  const head=at?`<p class="lb-kicker">Ouverture des achats</p><h2 id="launchTitle">${new Date(at).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Paris"})} à ${new Date(at).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).replace(":"," h ").replace(/ h 00$/," h")}</h2><p class="lb-count" aria-live="off"><span id="lbCount">${countdownTxt(at)}</span></p>`
     :`<p class="lb-kicker">Bientôt</p><h2 id="launchTitle">Les achats ouvrent très bientôt</h2>`;
   const form=state.user?`<p class="small lb-note">Tu as un compte : clique sur « Me prévenir » sur les articles qui te plaisent, on te prévient dès l’ouverture.</p>`
     :launchSent?`<p class="small lb-note"><b>C’est noté !</b> On te prévient par e-mail ${at?"la veille et ":""}le jour de l’ouverture.</p>`
