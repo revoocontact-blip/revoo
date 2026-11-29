@@ -55,6 +55,7 @@ Chaque script peut être relancé sans risque.
 | 43 | `supabase-moderation-plus.sql` | Modération : signaler un membre, file « Membres signalés », statistiques de modération, motif « Ni un vêtement ni un livre » |
 | 44 | `supabase-securite-2.sql` | Sécurité : les tâches de fond ne sont lancées que par le planificateur, suivi réservé aux membres connectés |
 | 45 | `supabase-messages-suppression.sql` | Messagerie : supprimer un de ses messages (copie gardée pour la modération), masquer une conversation |
+| 46 | `supabase-stripe-abonnements.sql` | Abonnements vendeurs payés avec Stripe : table privée des clients Stripe, mise à jour par la fonction serveur « orleoo-stripe » |
 
 Le script `supabase-contact.sql` suppose que l'adresse d'expédition est validée chez Brevo.
 
