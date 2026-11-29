@@ -4481,7 +4481,6 @@ html[data-design="2"][data-theme="dark"] .lb-pro:not(.lb-welcome) .lb-card{backg
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
         <span class="label" id="loginLabel">Se connecter</span>
       </a>
-      <a class="btn btn-primary head-sell" href="#/vendre"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Vendre</span></a>
       <button type="button" class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobMenu"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-dot" id="menuDot" hidden></span></button>
       <div class="acct" id="acctWrap" hidden>
         <button type="button" class="acct-btn" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu">
@@ -4509,7 +4508,6 @@ html[data-design="2"][data-theme="dark"] .lb-pro:not(.lb-welcome) .lb-card{backg
     <div class="nav-cats" id="navCats" role="group" aria-label="Catégories"></div>
     <div class="nav-right">
     <div class="nav-atouts" role="group" aria-label="Exclusivités Orleoo"><span class="nav-atouts-l" aria-hidden="true">Exclusif</span><button type="button" data-go="#/echanger" title="Échanger un article contre un autre"><svg class="icon nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg><span>Échanger</span></button><button type="button" data-go="#/main-propre" title="Remise en main propre avec code de remise"><svg class="icon nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Main propre</span></button><button type="button" data-go="#/pret" title="Prêter et emprunter entre membres"><svg class="icon nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></svg><span>Prêt</span></button><button type="button" data-go="#/aide" title="Questions fréquentes et contact"><svg class="icon nav-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/></svg><span>Aide</span></button></div>
-    <button type="button" class="sell" data-go="#/vendre"><svg class="icon nav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Vendre</span></button>
     </div>
   </nav>
 </header>
@@ -9293,7 +9291,6 @@ function menuHtml(){
      +(!SOON.pret?tile("#/compte/prets","loop","Prêts",["Prêter, emprunter","à traiter"],nLoan):""),"m3-tiles"):"";
   return `<div class="m3-top"><span class="m3-title">${u?"Mon compte":"Menu"}</span><button type="button" class="m2-close" data-mm-close aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   ${head}
-  ${mod?"":`<a class="btn btn-primary m3-sell" href="#/vendre">${mIc("plus")} Vendre un article</a>`}
   ${activity}
   ${mod?group("Modération",row("#/compte/moderation","mod","Console de modération","Signalements, membres, annonces")):""}
   ${mod?"":group("Découvrir",row("#/catalogue","search","Tous les articles","Vêtements et livres","",'data-new="1"')+row("#/univers/mode","shirt","Mode","Femme, homme, enfant")+row("#/univers/livres","book","Livres","Romans, BD, jeunesse…"))}
