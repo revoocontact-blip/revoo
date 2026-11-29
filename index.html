@@ -4465,6 +4465,19 @@ html[data-design="2"][data-theme="dark"] .inst-why .icon{color:#EBA488}
 @media (max-width:680px){html:has(body.chat-open),body.chat-open,html:has(body.menu-open),body.menu-open{overflow:hidden!important}}
 .ap-body .sub-panel>h2,.ap-body .invite>h2{display:none}
 .ap-body .invite>p.muted:first-of-type{margin-top:0}
+
+/* ===== Sections dépliables : plus de flèches, un « + » / « − » partout ===== */
+html[data-design] body :is(#main,#mobMenu,#chat,#acctMenu,body) details>summary{list-style:none!important;cursor:pointer}
+html[data-design] body :is(#main,#mobMenu,#chat,#acctMenu,body) details>summary::-webkit-details-marker{display:none!important}
+html[data-design] body :is(#main,#mobMenu,#chat,#acctMenu,body) details>summary::marker{content:""!important}
+html[data-design] body :is(#main,#mobMenu,#chat,#acctMenu,body) details>summary::before{content:none!important;display:none!important}
+html[data-design] body :is(#main,#mobMenu,#chat,#acctMenu,body) details>summary::after{content:"+"!important;display:inline-block!important;border:0!important;width:auto!important;height:auto!important;transform:none!important;float:right;margin:0 0 0 12px!important;font-size:1.25rem!important;font-weight:400!important;line-height:1!important;color:#B04E2E!important;background:none!important}
+html[data-design] body :is(#main,#mobMenu,#chat,#acctMenu,body) details[open]>summary::after{content:"−"!important}
+html[data-design="2"][data-theme="dark"] body :is(#main,#mobMenu,#chat,#acctMenu,body) details>summary::after{color:#EBA488!important}
+@media (prefers-color-scheme:dark){html[data-design="2"]:not([data-theme="light"]) body :is(#main,#mobMenu,#chat,#acctMenu,body) details>summary::after{color:#EBA488!important}}
+html[data-design] body #main .size-group>summary{display:flex!important;align-items:center;gap:6px;min-height:40px}
+html[data-design] body #main .size-group>summary::after{margin-left:auto!important;float:none!important}
+html[data-design] body #main .size-group:not([open]){padding-block:4px}
 </style>
 </head>
 <body>
@@ -7815,7 +7828,7 @@ function renderAccount(tab){
   }
   const myListings=state.remote.filter(p=>p.mine&&p.status==="active").length, rt=ratingOf(state.user.id);
   const since=state.user.createdAt?new Date(state.user.createdAt).toLocaleDateString("fr-FR",{month:"long",year:"numeric"}):"";
-  $("accountTitle").textContent="Mon compte";
+  $("accountTitle").textContent=accountTab==="profil"||!accountTab?"Paramètres":({achats:"Mes achats",ventes:"Mes ventes",echanges:"Mes échanges",portemonnaie:"Mon solde",commandes:"Mes commandes",prets:"Mes prêts"}[accountTab]||"Mon compte");
   if(["annonces","alertes","offres","abonnement","parrainage"].includes(accountTab)){
     if(accountTab==="abonnement")body=subscriptionPanel();
     if(accountTab==="parrainage"){if(!growth.loaded&&!state._growthAsk){state._growthAsk=true;loadGrowth().then(()=>{state._growthAsk=false;if(location.hash.startsWith("#/compte/parrainage"))renderView()})}body=inviteHtml()}
@@ -7840,7 +7853,7 @@ function renderAccount(tab){
         <a href="#/favoris" class="acc-stat"><b>${state.favorites.filter(id=>findProduct(id)).length}</b><span>Favoris</span></a>
       </div>
     </div>
-    ${noticesHtml()}<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" aria-selected="${accountTab===k}" data-acc="${k}">${l}</button>`).join("")}</div>${body}`;
+    ${noticesHtml()}${body}`;
   const nr=$("noticesRead");if(nr)nr.addEventListener("click",async()=>{await sb.rpc("mark_notices_read");team.notices.forEach(n=>n.read_at=n.read_at||new Date().toISOString());renderView()});
   watchImages(el);
 }
@@ -9349,7 +9362,7 @@ function menuHtml(){
   const row=(href,ic,label,sub="",extra="",attrs="")=>`<a class="m3-row${on(href)?" on":""}" href="${href}" ${attrs}${cur_(href)}><span class="m3-ic">${mIc(ic)}</span><span class="m3-l">${label}${sub?`<small>${sub}</small>`:""}</span>${extra}</a>`;
   const soonRow=(href,ic,label,sub)=>row(href,ic,label,sub,`<span class="m3-soon">Bientôt</span>`);
   // tuile d'activité
-  const tile=(href,ic,label,info,n)=>`<a class="m3-tile${on(href)?" on":""}" href="${href}"${cur_(href)}><span class="m3-tic">${mIc(ic)}${n?`<span class="m3-tbadge" aria-hidden="true">${n>99?"99+":n}</span>`:""}</span><b>${label}</b><small>${n?`${n} ${info[1]}`:info[0]}</small>${n?`<span class="sr-only">, ${n} ${info[1]}</span>`:""}</a>`;
+  const tile=(href,ic,label,info,n)=>`<a class="m3-tile${on(href)?" on":""}" href="${href}"${cur_(href)}><span class="m3-tic">${apIc(ic)}${n?`<span class="m3-tbadge" aria-hidden="true">${n>99?"99+":n}</span>`:""}</span><b>${label}</b><small>${n?`${n} ${info[1]}`:info[0]}</small>${n?`<span class="sr-only">, ${n} ${info[1]}</span>`:""}</a>`;
   const group=(t,inner,cls="m3-card")=>`<section class="m3-group"><h3>${t}</h3><div class="${cls}">${inner}</div></section>`;
   const looIc=`<span class="m3-ic m3-loo">${document.querySelector("#rebootBtn .reboot-bubble")?.innerHTML||""}</span>`;
   const head=u?`<div class="m3-me"><a class="m3-me-link" href="${mod?"#/compte/moderation":"#/vendeur/"+u.id}"><span class="avatar m3-av" aria-hidden="true">${avatarInner(u.name,u.avatar)}</span><span class="m3-meid"><b>@${esc(u.name)}</b><small>${mod?"Compte de l’équipe Orleoo":"Voir mon profil public"}</small></span></a>${mod?"":`<a class="m3-gear" href="#/compte/profil" aria-label="Profil et paramètres" title="Profil et paramètres">${mIc("gear")}</a>`}</div>`
@@ -9361,6 +9374,8 @@ function menuHtml(){
      +tile("#/compte/alertes","bell","Alertes",["Recherches et suivis","nouveauté"+(nAl>1?"s":"")],nAl)
      +(offersOpen()?tile("#/compte/offres","tag","Offres",["Prix proposés","à traiter"],nOff):"")
      +(payOn()?tile("#/panier","bag","Panier",["Prêt à payer","article"+(nCart>1?"s":"")],nCart):"")
+     +(payOn()?tile("#/compte/achats","box","Mes achats",["Suivre mes commandes","en cours"],0):"")
+     +(payOn()?tile("#/compte/ventes","tag","Mes ventes",["Envoyer, être payé","à envoyer"],0):"")
      +(!SOON.pret?tile("#/compte/prets","loop","Prêts",["Prêter, emprunter","à traiter"],nLoan):""),"m3-tiles"):"";
   return `<div class="m3-top"><span class="m3-title">${u?"Mon compte":"Menu"}</span><button type="button" class="m2-close" data-mm-close aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   ${head}
